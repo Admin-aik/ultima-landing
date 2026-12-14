@@ -1,0 +1,973 @@
+<app-network-backdrop />
+
+<div class="relative z-10 min-h-screen flex flex-col">
+  <!-- White Top Bar Contract: 3 zones separated by gap-8, CifraFlow logo, single-line links -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/90 bg-white text-[#0F172A] shadow-sm">
+    <div class="mx-auto flex h-16 w-full max-w-[1680px] items-center justify-between gap-4 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14">
+      <!-- Zone 1: CifraFlow Logo -->
+      <a
+        href="#inicio"
+        aria-label="Cifra Flow Financiero Inicio"
+        class="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
+      >
+        <img
+          src="/assets/aistudio/logo_cifra_4f6f053f.jpeg"
+          alt="Cifra Flow Financiero"
+          referrerpolicy="no-referrer"
+          class="h-10 w-auto object-contain sm:h-11"
+        />
+      </a>
+
+      <!-- Zone 2: 5 concise single-line navigation links (Tablet + Desktop) -->
+      <nav
+        aria-label="Navegación principal"
+        class="hidden md:flex items-center gap-4 lg:gap-7 text-xs lg:text-sm font-medium text-slate-700"
+      >
+        <a
+          href="#demos"
+          class="whitespace-nowrap shrink-0 transition-colors hover:text-[#2563EB] hover:underline hover:underline-offset-4"
+        >
+          Demos
+        </a>
+        <a
+          href="#elearning"
+          class="whitespace-nowrap shrink-0 transition-colors hover:text-[#2563EB] hover:underline hover:underline-offset-4"
+        >
+          E-Learning
+        </a>
+        <a
+          href="#rutas"
+          class="whitespace-nowrap shrink-0 transition-colors hover:text-[#2563EB] hover:underline hover:underline-offset-4"
+        >
+          Rutas por Edad
+        </a>
+        <a
+          href="#colegios"
+          class="whitespace-nowrap shrink-0 transition-colors hover:text-[#2563EB] hover:underline hover:underline-offset-4"
+        >
+          Colegios
+        </a>
+        <a
+          href="#contacto"
+          class="whitespace-nowrap shrink-0 transition-colors hover:text-[#2563EB] hover:underline hover:underline-offset-4"
+        >
+          Contacto
+        </a>
+      </nav>
+
+      <!-- Zone 3: 1 primary action -->
+      <div class="flex items-center shrink-0">
+        <button
+          type="button"
+          (click)="scrollToSection('demos')"
+          class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00D4FF] via-[#2563EB] to-[#EC4899] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap shrink-0 shadow-sm transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:px-4"
+        >
+          <mat-icon class="text-[16px]">play_arrow</mat-icon>
+          <span>Jugar Ahora</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Navigation Strip -->
+    <nav
+      aria-label="Navegación móvil"
+      class="flex md:hidden items-center gap-4 overflow-x-auto border-t border-slate-200/80 bg-white px-4 py-2 text-xs font-medium text-slate-700"
+    >
+      <a href="#rutas" class="whitespace-nowrap shrink-0 hover:text-[#2563EB]">Rutas por Edad</a>
+      <a href="#elearning" class="whitespace-nowrap shrink-0 hover:text-[#2563EB]">E-Learning</a>
+      <a href="#nodos" class="whitespace-nowrap shrink-0 hover:text-[#2563EB]">3 Nodos</a>
+      <a href="#demos" class="whitespace-nowrap shrink-0 hover:text-[#2563EB]">Demos</a>
+      <a href="#colegios" class="whitespace-nowrap shrink-0 hover:text-[#2563EB]">Colegios</a>
+      <a href="#contacto" class="whitespace-nowrap shrink-0 hover:text-[#2563EB]">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Split Section matching reference screenshot + dual Cuentos de Terror videos -->
+    <section
+      id="inicio"
+      class="mx-auto flex w-full max-w-[1680px] flex-col justify-center px-4 pt-8 pb-12 sm:px-6 md:min-h-[calc(100dvh-4rem)] md:px-8 lg:px-10 lg:py-12 xl:px-14"
+    >
+      <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-12 lg:gap-12">
+        <!-- Left Column: Exact Requested Kicker, Headline, CTAs & Metadata -->
+        <div class="space-y-6 md:col-span-7 lg:space-y-7">
+          <p class="font-mono-tech text-xs tracking-wide text-[#00D4FF]">
+            EdTech · Educación Financiera Gamificada · Jóvenes y Adultos
+          </p>
+
+          <h1
+            class="font-display font-extrabold tracking-tight"
+            style="font-size: clamp(2rem, 4vw, 4rem); line-height: 1.06;"
+          >
+            <span
+              class="block bg-gradient-to-r from-[#00D4FF] via-[#60A5FA] to-[#EC4899] bg-clip-text text-transparent"
+            >
+              Educación Financiera Gamificada,
+            </span>
+            <span class="mt-1 block text-white">
+              Economía Digital y Ciberseguridad Integral
+            </span>
+          </h1>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button
+              type="button"
+              (click)="scrollToSection('demos')"
+              class="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#00D4FF] via-[#3B82F6] to-[#EC4899] px-6 py-3.5 text-sm font-bold text-white whitespace-nowrap shrink-0 shadow-lg transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+            >
+              <span>Comenzar Misión Gratis</span>
+              <mat-icon class="text-[18px]">arrow_forward</mat-icon>
+            </button>
+
+            <button
+              type="button"
+              (click)="scrollToSection('nodos')"
+              class="inline-flex items-center gap-2 rounded-xl border border-sky-400/30 bg-[#051238]/75 px-6 py-3.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:border-[#00D4FF]/60 hover:bg-sky-400/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+            >
+              <span>Ver los 3 Nodos</span>
+            </button>
+          </div>
+
+          <!-- Clean Unboxed Metadata Line -->
+          <div
+            class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-tech text-xs text-sky-200/75"
+          >
+            <span>AIK Score 0–1000</span>
+            <span aria-hidden="true">·</span>
+            <span>Simulación con $0 de riesgo real</span>
+            <span aria-hidden="true">·</span>
+            <span>Adolescentes y Adultos</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Vertical Cuentos de Terror Banner with Both Videos + Artwork -->
+        <div class="flex justify-center md:col-span-5 md:justify-end">
+          <div
+            class="glass-panel galactic-frame w-full max-w-[360px] rounded-3xl border border-sky-400/30 p-3.5 sm:max-w-[400px] md:max-w-none lg:max-w-[430px] xl:max-w-[460px]"
+          >
+            <!-- Top 3-tab episode selector -->
+            <div
+              class="grid grid-cols-3 gap-1.5 rounded-2xl border border-sky-400/20 bg-[#02081D]/85 p-1"
+              role="tablist"
+              aria-label="Videos y visual de Cuentos de Terror"
+            >
+              @for (story of terrorStories; track story.code; let idx = $index) {
+                @let active = activeStoryIndex() === idx;
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="active"
+                  (click)="selectStory(idx)"
+                  class="truncate rounded-xl px-2 py-2 font-mono-tech text-[11px] font-semibold transition-all"
+                  [class.bg-gradient-to-r]="active"
+                  [class.from-[#00D4FF]]="active"
+                  [class.to-[#EC4899]]="active"
+                  [class.text-white]="active"
+                  [class.text-sky-200/70]="!active"
+                  [class.hover:text-white]="!active"
+                >
+                  {{ story.shortTitle }}
+                </button>
+              }
+            </div>
+
+            <!-- Vertical Cuentos de Terror Video / Artwork Viewport -->
+            @let story = activeStory();
+            <div
+              class="relative mt-3 overflow-hidden rounded-2xl border border-sky-400/25 bg-[#02081D]"
+            >
+              <div class="relative aspect-[9/14] max-h-[68dvh] w-full overflow-hidden">
+                @if (story.videoSrc; as videoUrl) {
+                  <video
+                    #storyVideo
+                    [src]="videoUrl"
+                    [poster]="story.posterSrc"
+                    [muted]="!storyAudioEnabled()"
+                    playsinline
+                    preload="metadata"
+                    (timeupdate)="onVideoTimeUpdate()"
+                    (loadedmetadata)="onVideoLoadedMetadata()"
+                    (ended)="onVideoEnded()"
+                    (click)="toggleStoryPlay()"
+                    class="h-full w-full cursor-pointer object-cover"
+                  ></video>
+
+                  @if (!storyPlaying()) {
+                    <button
+                      type="button"
+                      (click)="toggleStoryPlay()"
+                      aria-label="Reproducir video de Cuentos de Terror"
+                      class="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors hover:bg-black/15"
+                    >
+                      <span
+                        class="inline-flex h-14 w-14 items-center justify-center rounded-full border border-white/35 bg-[#02081D]/80 text-white shadow-lg backdrop-blur-sm"
+                      >
+                        <mat-icon class="text-[28px] text-[#00D4FF]">play_arrow</mat-icon>
+                      </span>
+                    </button>
+                  }
+                } @else {
+                  <button
+                    type="button"
+                    (click)="launchActiveStory()"
+                    aria-label="Abrir misión interactiva Cuentos de Terror"
+                    class="group relative block h-full w-full text-left"
+                  >
+                    @if (!heroVisualError()) {
+                      <img
+                        [src]="story.posterSrc"
+                        alt="Cuentos de Terror — Lo que no proteges o no practicas te cuesta caro"
+                        referrerpolicy="no-referrer"
+                        (error)="heroVisualError.set(true)"
+                        class="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    } @else {
+                      <div
+                        class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#00D4FF]/20 via-[#02081D] to-[#1D4ED8]/35 p-6 text-center"
+                      >
+                        <mat-icon class="text-[48px] text-[#00D4FF]">shield</mat-icon>
+                        <p class="mt-3 font-display text-xl font-extrabold text-white">
+                          CUENTOS DE TERROR
+                        </p>
+                      </div>
+                    }
+                  </button>
+                }
+
+                <!-- Subtle top-right duration telemetry -->
+                <span
+                  class="pointer-events-none absolute top-3 right-3 rounded-lg border border-white/15 bg-[#02081D]/80 px-2.5 py-1 font-mono-tech text-[11px] text-sky-100 backdrop-blur-sm"
+                >
+                  {{ currentTimeLabel() }} / {{ totalTimeLabel() }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom Player Controls matching reference screenshot -->
+            <div class="mt-3 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  (click)="toggleStoryPlay()"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/25 bg-[#051238]/80 px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap transition-colors hover:bg-sky-400/20"
+                >
+                  <mat-icon class="text-[15px] text-[#00D4FF]">
+                    {{ storyPlaying() ? 'pause' : 'play_arrow' }}
+                  </mat-icon>
+                  <span>{{ storyPlaying() ? 'Pausar' : 'Ver' }}</span>
+                </button>
+                <button
+                  type="button"
+                  (click)="toggleStoryAudio()"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/25 bg-[#051238]/80 px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap transition-colors hover:bg-sky-400/20"
+                >
+                  <mat-icon class="text-[15px] text-sky-200">
+                    {{ storyAudioEnabled() ? 'volume_up' : 'volume_off' }}
+                  </mat-icon>
+                  <span>{{ storyAudioEnabled() ? 'Audio activo' : 'Audio' }}</span>
+                </button>
+                <button
+                  type="button"
+                  (click)="resetStoryPreview()"
+                  aria-label="Reiniciar video"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-sky-400/25 bg-[#051238]/80 text-sky-200 transition-colors hover:bg-sky-400/20 hover:text-white"
+                >
+                  <mat-icon class="text-[16px]">refresh</mat-icon>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                (click)="openNodePractice('superar', 'adultos')"
+                class="flex w-full items-center justify-between gap-3 rounded-xl border border-sky-400/25 bg-[#051238]/90 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-[#EC4899]/60 hover:bg-sky-400/15"
+              >
+                <span class="truncate">Probar bajo presión → Nodo Superar</span>
+                <mat-icon class="shrink-0 text-[16px] text-[#EC4899]">arrow_forward</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    @let track = activeTrack();
+    <!-- Interactive Age-Track Selector Section (2nd Section) -->
+    <section id="rutas" class="mx-auto w-full max-w-[1680px] px-4 pb-16 sm:px-6 md:px-8 lg:px-10 lg:pb-20 xl:px-14">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl space-y-3">
+          <p class="font-mono-tech text-xs tracking-wide text-[#00D4FF]">
+            Ciberseguridad · Finanzas · Economía Digital
+          </p>
+          <h2
+            class="font-display font-extrabold tracking-tight text-white"
+            style="font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.12;"
+          >
+            Tres etapas de edad, un mismo sistema de criterio y defensa.
+          </h2>
+        </div>
+
+        <!-- Interactive Segmented Selector for Niños / Jóvenes / Adultos -->
+        <div
+          class="glass-panel inline-flex w-full sm:w-auto items-center gap-1.5 rounded-2xl border border-sky-400/25 p-1.5"
+          role="tablist"
+          aria-label="Selector de tramo por edad"
+        >
+          @for (ageId of ageOrder; track ageId) {
+            @let item = tracksMap[ageId];
+            @let isSelected = selectedAge() === ageId;
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="isSelected"
+              (click)="selectAge(ageId)"
+              class="flex-1 sm:flex-initial rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+              [class.bg-[#00D4FF]]="isSelected"
+              [class.text-[#02081D]]="isSelected"
+              [class.shadow-sm]="isSelected"
+              [class.text-[#E6F1FF]]="!isSelected"
+              [class.hover:bg-sky-400/15]="!isSelected"
+            >
+              {{ item.shortLabel }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Dynamic Active Track Showcase -->
+      <div
+        #trackPanel
+        class="mt-8 grid grid-cols-1 items-stretch gap-6 md:grid-cols-12 lg:mt-10 lg:gap-8"
+        role="tabpanel"
+        [attr.aria-label]="track.roleTitle"
+      >
+        <div
+          class="glass-panel flex flex-col justify-between rounded-2xl border border-sky-400/20 p-5 sm:p-8 md:col-span-7"
+        >
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-tech text-xs text-sky-200/75">
+              <span class="text-[#00D4FF]">{{ track.segmentTag }}</span>
+              <span aria-hidden="true">·</span>
+              <span>{{ track.ageSpan }}</span>
+            </div>
+
+            <div class="space-y-3">
+              <p class="font-display text-sm font-bold tracking-wide text-[#00FF7F]">
+                {{ track.roleTitle }}
+              </p>
+              <h3 class="font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+                {{ track.headline }}
+              </h3>
+              <p class="text-sm leading-relaxed text-[#E6F1FF]/85 sm:text-base">
+                {{ track.subheadline }}
+              </p>
+            </div>
+
+            <div class="border-t border-sky-400/15 pt-5">
+              <p class="font-mono-tech text-xs font-medium text-sky-200/65">
+                Qué se aprende y qué se practica
+              </p>
+              <ul class="mt-3.5 space-y-3">
+                @for (item of track.learnings; track item) {
+                  <li class="flex items-start gap-3 text-sm leading-relaxed text-[#E6F1FF]">
+                    <mat-icon class="mt-0.5 shrink-0 text-[18px] text-[#00FF7F]">
+                      check_circle_outline
+                    </mat-icon>
+                    <span>{{ item }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-sky-400/15 pt-6">
+            <button
+              type="button"
+              (click)="openNodePractice('aprender')"
+              class="inline-flex items-center gap-2.5 rounded-xl bg-[#00D4FF] px-5 py-3 text-sm font-bold text-[#02081D] whitespace-nowrap shrink-0 transition-transform duration-150 hover:-translate-y-0.5 hover:bg-sky-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+            >
+              <span>{{ track.ctaLabel }}</span>
+              <mat-icon class="text-[18px]">arrow_forward</mat-icon>
+            </button>
+
+            <button
+              type="button"
+              (click)="scrollToSection('comparativa')"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-sky-200/80 whitespace-nowrap transition-colors hover:text-white"
+            >
+              <span>Ver grilla completa</span>
+              <mat-icon class="text-[16px]">south</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="glass-panel relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border border-sky-400/25 md:col-span-5"
+        >
+          @if (track.videoSrc; as trackVideoUrl) {
+            @for (srcUrl of [trackVideoUrl]; track srcUrl) {
+              <div
+                class="flex flex-1 items-center justify-center bg-gradient-to-b from-[#051238]/80 to-[#02081D] p-4"
+              >
+                <div
+                  class="relative aspect-[9/16] max-h-[65dvh] w-full max-w-[260px] overflow-hidden rounded-2xl border border-sky-400/30 bg-[#02081D] shadow-lg sm:max-w-[290px] md:max-w-[260px] lg:max-w-[310px] xl:max-w-[340px]"
+                >
+                  <video
+                    #trackVideo
+                    [src]="srcUrl"
+                    [poster]="track.imageSrc"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    (play)="trackVideoStarted.set(true)"
+                    class="h-full w-full bg-[#02081D] object-contain"
+                  ></video>
+
+                  @if (!trackVideoStarted()) {
+                    <button
+                      type="button"
+                      (click)="startTrackVideo()"
+                      aria-label="Reproducir video Sofía y el Cofre Digital"
+                      class="group absolute inset-0 z-10 flex flex-col items-center justify-end p-4 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+                    >
+                      <img
+                        [src]="track.imageSrc"
+                        [alt]="track.imageAlt"
+                        referrerpolicy="no-referrer"
+                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                      <span
+                        class="relative z-10 mb-1 inline-flex items-center gap-2 rounded-xl border border-[#00D4FF]/50 bg-[#02081D]/85 px-4 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm transition-transform duration-150 group-hover:scale-105"
+                      >
+                        <mat-icon class="text-[18px] text-[#00D4FF]">play_circle</mat-icon>
+                        <span>Ver Cofre Digital</span>
+                      </span>
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+
+            <div class="border-t border-sky-400/15 bg-[#02081D]/95 p-5">
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="font-mono-tech text-[11px] text-sky-200/70">
+                    Ruta activa · {{ track.shortLabel }}
+                  </p>
+                  <p class="mt-0.5 font-display text-base font-bold text-white">
+                    {{ track.roleTitle }}
+                  </p>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono-tech text-[11px] text-sky-200/70">Escala de mérito</p>
+                  <p class="font-mono-tech text-sm font-semibold text-[#00FF7F]">AIK 0–1000</p>
+                </div>
+              </div>
+            </div>
+          } @else {
+            @if (!imageErrored()[track.id]) {
+              <img
+                [src]="track.imageSrc"
+                [alt]="track.imageAlt"
+                referrerpolicy="no-referrer"
+                (error)="onImageError(track.id)"
+                class="h-full w-full flex-1 object-cover lg:h-full"
+              />
+            } @else {
+              <div
+                class="flex flex-1 flex-col items-center justify-center bg-gradient-to-br from-[#00D4FF]/25 via-[#02081D] to-[#1D4ED8]/25 p-8 text-center"
+              >
+                <mat-icon class="text-[48px] text-[#00D4FF]">hub</mat-icon>
+                <p class="mt-3 font-display text-lg font-bold text-white">{{ track.roleTitle }}</p>
+              </div>
+            }
+
+            <div
+              class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#02081D] via-[#02081D]/85 to-transparent p-6 pt-14"
+            >
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <p class="font-mono-tech text-[11px] text-sky-200/70">
+                    Ruta activa · {{ track.shortLabel }}
+                  </p>
+                  <p class="mt-0.5 font-display text-base font-bold text-white">
+                    {{ track.roleTitle }}
+                  </p>
+                </div>
+                <div class="text-right">
+                  <p class="font-mono-tech text-[11px] text-sky-200/70">Escala de mérito</p>
+                  <p class="font-mono-tech text-sm font-semibold text-[#00FF7F]">AIK 0–1000</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- 3rd Section: E-Learning: Videos y Microclases de 1 a 2 minutos -->
+    <app-elearning-section (microAikEarned)="onAikEarned($event)" />
+
+    <!-- 3-Node Architecture Grid + Inline Reading Comprehension Games -->
+    <section id="nodos" class="mx-auto w-full max-w-[1680px] px-4 pb-16 sm:px-6 md:px-8 lg:px-10 lg:pb-20 xl:px-14">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="font-mono-tech text-xs tracking-wide text-[#00D4FF]">
+            Dinámica de 3 nodos · {{ track.shortLabel }}
+          </p>
+          <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">
+            Aprender, Superar y Desbloquear
+          </h2>
+        </div>
+
+        <!-- Quick Age Selector for the 3-Node Reading Games -->
+        <div
+          class="glass-panel inline-flex w-full sm:w-auto items-center gap-1 rounded-2xl border border-sky-400/25 p-1.5"
+          role="tablist"
+          aria-label="Cambiar tramo de edad en los 3 nodos"
+        >
+          @for (ageId of ageOrder; track ageId) {
+            @let item = tracksMap[ageId];
+            @let isSelected = selectedAge() === ageId;
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="isSelected"
+              (click)="selectAge(ageId)"
+              class="flex-1 sm:flex-initial rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-150"
+              [class.bg-[#00D4FF]]="isSelected"
+              [class.text-[#02081D]]="isSelected"
+              [class.text-[#E6F1FF]]="!isSelected"
+              [class.hover:bg-sky-400/15]="!isSelected"
+            >
+              {{ item.shortLabel }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        @for (kind of nodeOrder; track kind) {
+          @let node = track.nodes[kind];
+          @let isNodeActive = inlineReadingNode() === kind;
+          <article
+            class="glass-panel group flex flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1"
+            [style.border-color]="isNodeActive ? node.accentHex : 'rgba(56, 189, 248, 0.2)'"
+            [style.background-color]="
+              isNodeActive ? 'rgba(5, 18, 56, 0.85)' : 'rgba(5, 16, 48, 0.62)'
+            "
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-xl border"
+                    [style.border-color]="node.accentHex"
+                    [style.background-color]="node.accentHex + '1A'"
+                  >
+                    <mat-icon class="text-[20px]" [style.color]="node.accentHex">
+                      {{ node.icon }}
+                    </mat-icon>
+                  </span>
+                  <div>
+                    <p
+                      class="font-mono-tech text-xs font-semibold"
+                      [style.color]="node.accentHex"
+                    >
+                      {{ node.nodeLabel }}
+                    </p>
+                    <p class="font-mono-tech text-[11px] text-sky-200/60">
+                      {{ node.skillTrained }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="mt-5 font-display text-xl font-bold leading-snug text-white">
+                {{ node.title }}
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-[#E6F1FF]/85">
+                {{ node.description }}
+              </p>
+            </div>
+
+            <div class="mt-6 border-t border-sky-400/15 pt-4">
+              <div
+                class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono-tech text-xs text-sky-200/65"
+              >
+                <span>{{ node.duration }}</span>
+                <span aria-hidden="true">·</span>
+                <span>{{ node.difficulty }}</span>
+                <span aria-hidden="true">·</span>
+                <span [style.color]="node.accentHex">{{ node.aikContribution }}</span>
+              </div>
+
+              <div class="mt-4 flex items-center gap-2">
+                <button
+                  type="button"
+                  (click)="selectInlineReadingNode(kind, true)"
+                  class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold text-white whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+                  [style.border-color]="isNodeActive ? node.accentHex : 'rgba(56, 189, 248, 0.25)'"
+                  [style.background-color]="
+                    isNodeActive ? node.accentHex + '22' : 'rgba(56, 189, 248, 0.06)'
+                  "
+                >
+                  <mat-icon class="text-[16px]" [style.color]="node.accentHex">menu_book</mat-icon>
+                  <span>{{ isNodeActive ? 'Lectura activa' : 'Jugar lectura' }}</span>
+                </button>
+                <a
+                  [href]="node.directGameUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="'Abrir juego directo ' + node.directGameTitle"
+                  [attr.title]="'Abrir directo: ' + node.directGameTitle"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/30 bg-[#051238]/90 px-3 py-2.5 text-xs font-semibold text-[#00FF7F] whitespace-nowrap transition-colors hover:border-[#00FF7F]/60 hover:bg-sky-400/15"
+                >
+                  <span>Juego</span>
+                  <mat-icon class="text-[15px]">open_in_new</mat-icon>
+                </a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Inline Reading Comprehension Arena for Selected Age & Node -->
+      @let activeReading = activeInlineNode();
+      <div
+        id="nodos-juego-lectura"
+        class="glass-panel galactic-frame mt-8 rounded-3xl border border-sky-400/30 p-6 sm:p-8"
+      >
+        <div
+          class="flex flex-col gap-4 border-b border-sky-400/20 pb-5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <p class="font-mono-tech text-xs tracking-wide text-[#00D4FF]">
+              Juego de Comprensión Lectora · {{ track.shortLabel }} · {{ activeReading.nodeLabel }}
+            </p>
+            <h3 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
+              {{ activeReading.title }}
+            </h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            @for (kind of nodeOrder; track kind) {
+              @let tabNode = track.nodes[kind];
+              @let tabSelected = inlineReadingNode() === kind;
+              <button
+                type="button"
+                (click)="selectInlineReadingNode(kind, false)"
+                class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors"
+                [style.border-color]="
+                  tabSelected ? tabNode.accentHex : 'rgba(56, 189, 248, 0.2)'
+                "
+                [style.background-color]="
+                  tabSelected ? tabNode.accentHex + '22' : 'rgba(2, 8, 29, 0.65)'
+                "
+                [style.color]="tabSelected ? '#FFFFFF' : '#BAE6FD'"
+              >
+                <mat-icon class="text-[15px]" [style.color]="tabNode.accentHex">
+                  {{ tabNode.icon }}
+                </mat-icon>
+                <span>{{ tabNode.nodeLabel }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Base Text + Questions Split -->
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
+          <!-- Base Text Column -->
+          <article class="rounded-2xl border border-sky-400/20 bg-[#02081D]/90 p-5 md:col-span-5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-mono-tech text-xs text-[#00D4FF]">
+                <mat-icon class="text-[16px]">menu_book</mat-icon>
+                <span>Texto base del tema</span>
+              </div>
+              <span class="font-mono-tech text-[11px] text-[#00FF7F]">
+                {{ inlineCorrectCount() }} / {{ activeReading.readingQuestions.length }} aciertos
+              </span>
+            </div>
+
+            <h4 class="mt-3 font-display text-base font-bold text-white sm:text-lg">
+              {{ activeReading.readingTitle }}
+            </h4>
+
+            <div class="mt-3.5 space-y-3 text-sm leading-relaxed text-[#E6F1FF]/90">
+              @for (paragraph of activeReading.readingBaseText; track paragraph) {
+                <p>{{ paragraph }}</p>
+              }
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-sky-400/15 pt-4">
+              <button
+                type="button"
+                (click)="resetInlineReading()"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/25 px-3.5 py-2 text-xs font-medium text-[#E6F1FF] whitespace-nowrap hover:bg-sky-400/15"
+              >
+                <mat-icon class="text-[15px]">refresh</mat-icon>
+                <span>Reiniciar preguntas</span>
+              </button>
+              <a
+                [href]="activeReading.directGameUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#00D4FF] to-[#00FF7F] px-3.5 py-2 text-xs font-bold text-[#02081D] whitespace-nowrap hover:opacity-95"
+              >
+                <span>Abrir {{ activeReading.directGameTitle }}</span>
+                <mat-icon class="text-[15px]">open_in_new</mat-icon>
+              </a>
+            </div>
+          </article>
+
+          <!-- Questions Over Base Text Column -->
+          <div class="space-y-4 md:col-span-7">
+            @for (q of activeReading.readingQuestions; track q.id; let qIdx = $index) {
+              @let chosen = inlineChosenMap()[q.id];
+              <div class="rounded-2xl border border-sky-400/20 bg-[#051238]/70 p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
+                  <span class="text-[#00D4FF]">
+                    Pregunta {{ qIdx + 1 }} · {{ q.levelLabel }}
+                  </span>
+                  <span class="text-[#00FF7F]">+{{ q.aikReward }} AIK</span>
+                </div>
+                <p class="mt-1.5 text-sm font-semibold text-white">{{ q.prompt }}</p>
+
+                <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  @for (opt of q.options; track opt.id) {
+                    @let isOptSelected = chosen?.id === opt.id;
+                    <button
+                      type="button"
+                      (click)="chooseInlineReadingOption(q.id, q.aikReward, opt)"
+                      class="flex items-start justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs transition-colors"
+                      [style.border-color]="
+                        isOptSelected
+                          ? opt.isCorrect
+                            ? '#00FF7F'
+                            : '#FF8C00'
+                          : 'rgba(56, 189, 248, 0.22)'
+                      "
+                      [style.background-color]="
+                        isOptSelected ? 'rgba(0, 212, 255, 0.14)' : 'rgba(2, 8, 29, 0.65)'
+                      "
+                    >
+                      <span class="font-medium text-white">{{ opt.label }}</span>
+                      @if (isOptSelected) {
+                        <mat-icon
+                          class="shrink-0 text-[16px]"
+                          [style.color]="opt.isCorrect ? '#00FF7F' : '#FF8C00'"
+                        >
+                          {{ opt.isCorrect ? 'check_circle' : 'error' }}
+                        </mat-icon>
+                      }
+                    </button>
+                  }
+                </div>
+
+                @if (chosen) {
+                  <p
+                    class="mt-2.5 text-xs leading-relaxed"
+                    [style.color]="chosen.isCorrect ? '#00FF7F' : '#FFB347'"
+                  >
+                    {{ chosen.feedback }}
+                  </p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demos Showcase -->
+    <app-demos-showcase
+      (openDemo)="onDemoLaunch($event)"
+      (demoAikEarned)="onAikEarned($event)"
+    />
+
+    <!-- Full 3x3 Comparative Grid: Games by Age and Node -->
+    <section id="comparativa" class="mx-auto w-full max-w-[1680px] px-4 pb-16 sm:px-6 md:px-8 lg:px-10 lg:pb-20 xl:px-14">
+      <div class="space-y-2">
+        <p class="font-mono-tech text-xs tracking-wide text-[#00D4FF]">
+          Mapa comparativo · Edades y nodos
+        </p>
+        <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">
+          Grilla de contenidos por edad
+        </h2>
+      </div>
+
+      <!-- Mobile Responsive Cards View -->
+      <div class="mt-6 space-y-4 md:hidden">
+        @for (ageId of ageOrder; track ageId) {
+          @let rowTrack = tracksMap[ageId];
+          <div class="glass-panel rounded-2xl border border-sky-400/25 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-sky-400/15 pb-3">
+              <div>
+                <p class="font-display text-base font-bold text-white">{{ rowTrack.shortLabel }}</p>
+                <p class="text-xs text-sky-100/70">{{ rowTrack.roleTitle }}</p>
+              </div>
+              <span class="font-mono-tech text-xs text-[#00D4FF]">{{ rowTrack.ageSpan }}</span>
+            </div>
+            <div class="space-y-2.5">
+              @for (kind of nodeOrder; track kind) {
+                @let cellNode = rowTrack.nodes[kind];
+                <button
+                  type="button"
+                  (click)="openNodePractice(kind, ageId)"
+                  class="block w-full rounded-xl border border-sky-400/15 bg-[#02081D]/65 p-3 text-left transition-colors hover:border-sky-400/40"
+                >
+                  <p class="font-mono-tech text-[11px] font-semibold" [style.color]="cellNode.accentHex">
+                    {{ cellNode.nodeLabel }}
+                  </p>
+                  <p class="mt-0.5 font-display text-sm font-semibold text-white">
+                    {{ cellNode.title }}
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-[#E6F1FF]/80">
+                    {{ cellNode.description }}
+                  </p>
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Tablet & Desktop Full Table View -->
+      <div class="glass-panel mt-8 hidden overflow-x-auto rounded-2xl border border-sky-400/20 md:block">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-sky-400/20 bg-sky-400/[0.05]">
+              <th scope="col" class="px-5 py-4 font-mono-tech text-xs font-semibold text-sky-100/80 lg:px-6">
+                Edad / Tramo
+              </th>
+              <th scope="col" class="px-5 py-4 font-mono-tech text-xs font-semibold text-[#C49BFF] lg:px-6">
+                Nodo Aprender · Conceptos y Boss Quiz
+              </th>
+              <th scope="col" class="px-5 py-4 font-mono-tech text-xs font-semibold text-[#FFB347] lg:px-6">
+                Nodo Superar · Simulador sin Riesgo
+              </th>
+              <th scope="col" class="px-5 py-4 font-mono-tech text-xs font-semibold text-[#00FF7F] lg:px-6">
+                Nodo Desbloquear · Mérito y Rangos
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sky-400/15">
+            @for (ageId of ageOrder; track ageId) {
+              @let rowTrack = tracksMap[ageId];
+              @let isActiveRow = selectedAge() === ageId;
+              <tr
+                class="transition-colors"
+                [class.bg-sky-400/[0.08]]="isActiveRow"
+                [class.hover:bg-sky-400/[0.04]]="!isActiveRow"
+              >
+                <th scope="row" class="align-top px-5 py-5 lg:px-6">
+                  <button
+                    type="button"
+                    (click)="selectAge(ageId)"
+                    class="text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+                  >
+                    <span class="block font-display text-sm font-bold text-white">
+                      {{ rowTrack.shortLabel }}
+                    </span>
+                    <span class="mt-0.5 block text-xs font-normal text-sky-100/70">
+                      {{ rowTrack.roleTitle }}
+                    </span>
+                    <span class="font-mono-tech mt-1.5 block text-[11px] text-[#00D4FF]">
+                      {{ rowTrack.ageSpan }}
+                    </span>
+                  </button>
+                </th>
+
+                @for (kind of nodeOrder; track kind) {
+                  @let cellNode = rowTrack.nodes[kind];
+                  <td class="align-top px-5 py-5 lg:px-6">
+                    <button
+                      type="button"
+                      (click)="openNodePractice(kind, ageId)"
+                      class="group block w-full rounded-xl p-2 -m-2 text-left transition-colors hover:bg-sky-400/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+                    >
+                      <span
+                        class="block font-display text-sm font-semibold text-white group-hover:underline"
+                      >
+                        {{ cellNode.title }}
+                      </span>
+                      <span class="mt-1.5 block text-xs leading-relaxed text-[#E6F1FF]/80">
+                        {{ cellNode.description }}
+                      </span>
+                    </button>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AIK Score & Progression Indicator Section -->
+    <section id="aik-score" class="mx-auto w-full max-w-[1680px] px-4 pb-16 sm:px-6 md:px-8 lg:px-10 lg:pb-20 xl:px-14">
+      <app-aik-progression [track]="activeTrack()" [bonusScore]="bonusAikScore()" />
+    </section>
+
+    <!-- Added Sections: 04 Colegios y Patrocinadores + Contacto WhatsApp -->
+    <app-colegios-contacto />
+  </main>
+
+  <!-- Footer matching reference screenshot -->
+  <footer class="border-t border-sky-400/20 bg-[#02081D]/95">
+    <div
+      class="mx-auto flex w-full max-w-[1680px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 md:px-8 lg:px-10 xl:px-14"
+    >
+      <div class="flex items-center gap-3">
+        <img
+          src="/assets/aistudio/logo_cifra_4f6f053f.jpeg"
+          alt="CifraFlow"
+          referrerpolicy="no-referrer"
+          class="h-8 w-8 rounded-lg object-cover"
+        />
+        <p class="text-xs text-sky-100/70">
+          <strong class="text-white">CifraFlow®</strong> · marca registrada en el SAPI por
+          <strong class="text-white">AIK SOLUCIONES ESTRATEGICAS, C.A.</strong> RIF: J-50807601-0
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          (click)="scrollToSection('contacto')"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-[#00D4FF] px-3.5 py-2 text-xs font-bold text-[#02081D] whitespace-nowrap transition-colors hover:bg-sky-300"
+        >
+          <mat-icon class="text-[15px]">mail</mat-icon>
+          <span>Contáctanos</span>
+        </button>
+        <button
+          type="button"
+          (click)="scrollToSection('demos')"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#EC4899] px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap transition-opacity hover:opacity-95"
+        >
+          <mat-icon class="text-[15px]">auto_awesome</mat-icon>
+          <span>Demo en Vivo</span>
+        </button>
+        <button
+          type="button"
+          (click)="scrollToSection('inicio')"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/25 bg-[#051238]/80 px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap transition-colors hover:bg-sky-400/20"
+        >
+          <mat-icon class="text-[15px]">home</mat-icon>
+          <span>Inicio</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<app-node-practice-drawer
+  [isOpen]="drawerOpen()"
+  [track]="activeTrack()"
+  [selectedNodeKind]="drawerNodeKind()"
+  (closed)="onDrawerClosed()"
+  (nodeKindChanged)="onDrawerNodeChange($event)"
+  (aikEarned)="onAikEarned($event)"
+/>

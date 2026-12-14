@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Montserrat', sans-serif;
+  --font-sans: 'Poppins', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-galactic-deep: #02081D;
+  --color-galactic-blue: #00D4FF;
+  --color-galactic-electric: #2563EB;
+  --color-knowledge: #8A2BE2;
+  --color-action: #FF8C00;
+  --color-wealth: #00FF7F;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #02081D;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(0, 140, 255, 0.22), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(0, 212, 255, 0.16), transparent 60%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(29, 78, 216, 0.24), transparent 70%);
+  background-attachment: fixed;
+  color: #E6F1FF;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: rgba(5, 16, 48, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel-elevated {
+  background: rgba(7, 22, 62, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.galactic-frame {
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 255, 0.24),
+    0 20px 60px -15px rgba(0, 110, 255, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
